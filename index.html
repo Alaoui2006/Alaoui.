@@ -252,21 +252,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   c.addEventListener("pointerleave", off); c.addEventListener("pointerup", off);
 })();
 
-// Intro « scan NFC »
-(function(){
-  if (reduce) { document.body.classList.add("go"); return; }
-  const o = document.createElement("div"); o.className = "intro"; o.setAttribute("aria-hidden", "true");
-  const pre = document.createElement("pre"); o.appendChild(pre); document.body.appendChild(o);
-  const L = ["> nfc.scan()", "> tag détecté ✓", "> chargement du profil…"]; let i = 0, j = 0, done = false;
-  function end(){ if (done) return; done = true; o.classList.add("out"); document.body.classList.add("go"); setTimeout(() => o.remove(), 500); }
-  function type(){
-    if (done) return;
-    if (i >= L.length) return setTimeout(end, 380);
-    pre.textContent = L.slice(0, i).join("\n") + (i ? "\n" : "") + L[i].slice(0, ++j);
-    if (j >= L[i].length) { i++; j = 0; setTimeout(type, 280); } else setTimeout(type, 30);
-  }
-  o.addEventListener("click", end); type();
-})();
+
 </script>
 </body>
 </html>
