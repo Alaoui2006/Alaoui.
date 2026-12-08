@@ -47,13 +47,13 @@ h1{font:700 25px/1.2 "Sora",sans-serif;letter-spacing:-.01em}
 .sec{font:400 11px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin:4px 2px -6px}
 .list{display:grid;gap:10px}
 .row,.tile{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .15s,background .2s}
-.row:hover,.tile:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);transform:translateY(-2px)}
-.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.row:hover,.tile:hover{border-color:var(--c);background:rgba(255,255,255,.06);background:color-mix(in srgb,var(--c) 8%,transparent);transform:translateY(-2px)}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:rgba(255,255,255,.08);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .ic svg{width:20px;height:20px}.ic svg.fill{fill:currentColor;stroke:none}
 .t{min-width:0;display:flex;flex-direction:column;gap:2px}
 .t b{font:600 14px "Sora",sans-serif}
 .t small{font:400 12px "JetBrains Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:20px}
 .tile{flex-direction:column;align-items:flex-start;gap:12px}
 
 .rib{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(143,214,148,.09),rgba(255,255,255,.02))}
@@ -174,7 +174,7 @@ $("city").textContent = P.city;
 
 function item(o, cls, i) {
   const a = document.createElement("a");
-  a.className = cls + " rise"; a.href = o.u;
+  a.className = cls; a.href = o.u;
   a.style.setProperty("--c", o.c); a.style.setProperty("--i", i);
   if (/^https?:/.test(o.u)) { a.target = "_blank"; a.rel = "noopener"; }
   const b = BRAND[o.i];
@@ -252,3 +252,4 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 </script>
 </body>
 </html>
+
