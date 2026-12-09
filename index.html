@@ -19,8 +19,6 @@ body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Sora",s
 .b1{background:var(--c1);top:-90px;left:-110px}.b2{background:var(--c2);bottom:-110px;right:-130px;animation-delay:-8s}
 @keyframes float{to{transform:translate(60px,80px) scale(1.2)}}
 main{position:relative;z-index:1;width:100%;max-width:430px;align-self:flex-start;display:grid;gap:18px}
-.rise{animation:rise .6s both;animation-delay:calc(var(--i,0)*90ms)}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 
 .id{position:relative;padding:30px 22px 24px;border-radius:26px;text-align:center;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(14px);transition:transform .15s ease-out}
 .id::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.15),transparent 65%);pointer-events:none}
@@ -47,13 +45,13 @@ h1{font:700 25px/1.2 "Sora",sans-serif;letter-spacing:-.01em}
 .sec{font:400 11px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin:4px 2px -6px}
 .list{display:grid;gap:10px}
 .row,.tile{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .15s,background .2s}
-.row:hover,.tile:hover{border-color:var(--c);background:rgba(255,255,255,.06);background:color-mix(in srgb,var(--c) 8%,transparent);transform:translateY(-2px)}
-.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:rgba(255,255,255,.08);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.row:hover,.tile:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);transform:translateY(-2px)}
+.ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
 .ic svg{width:20px;height:20px}.ic svg.fill{fill:currentColor;stroke:none}
 .t{min-width:0;display:flex;flex-direction:column;gap:2px}
 .t b{font:600 14px "Sora",sans-serif}
 .t small{font:400 12px "JetBrains Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{flex-direction:column;align-items:flex-start;gap:12px}
 
 .rib{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(143,214,148,.09),rgba(255,255,255,.02))}
@@ -82,7 +80,7 @@ h1{font:700 25px/1.2 "Sora",sans-serif;letter-spacing:-.01em}
 .mcard b{display:block;margin-top:16px;font:700 17px "Sora",sans-serif}
 .mcard small{display:block;margin:6px 0 16px;font:400 12px "JetBrains Mono",monospace;color:var(--mut);word-break:break-all}
 a:focus-visible,button:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.blob,.avatar::before,.save::after,.nfc path{animation:none}.rise{animation:none}.id,.row,.tile,.save,.btn,.toast,.ghost{transition:none}.modal.open{animation:none}}
+@media (prefers-reduced-motion:reduce){.blob,.avatar::before,.save::after,.nfc path{animation:none}.id,.row,.tile,.save,.btn,.toast,.ghost{transition:none}.modal.open{animation:none}}
 </style>
 </head>
 <body>
@@ -252,4 +250,3 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 </script>
 </body>
 </html>
-
